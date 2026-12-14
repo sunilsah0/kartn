@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="sv">
+<html lang="sv" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title> <title translate="no" class="notranslate">KARTN – Städ & flytt i Stockholm</title>
+<meta name="google" content="notranslate">
+<title>KARTN – Städ &amp; flytt i Stockholm</title>
 <meta name="claude:search" content="Website for KARTN, a cleaning and moving company in Stockholm County, in Swedish with an English switch. Visitors browse services, view an illustrated 3D slideshow and request a quote by email or phone. Yellow and grey design.">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -152,36 +153,7 @@ render();
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>!$(".hero:hover,.hero:focus-within")&&show(n+1),C.slideSeconds*1000);
 </script>
 
-<script>
-(function () {
-  const name = /(KARTN|Kartn)/;   // lowercase kartn.se is left alone
-  function protect() {
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    const found = [];
-    let node;
-    while ((node = walker.nextNode())) {
-      if (name.test(node.data) &&
-          !node.parentElement.closest("script,style,[translate=no]")) found.push(node);
-    }
-    found.forEach(function (n) {
-      const parts = document.createDocumentFragment();
-      n.data.split(name).forEach(function (text, i) {
-        if (i % 2) {
-          const span = document.createElement("span");
-          span.setAttribute("translate", "no");
-          span.className = "notranslate";
-          span.textContent = text;
-          parts.append(span);
-        } else parts.append(text);
-      });
-      n.replaceWith(parts);
-    });
-  }
-  protect();
-  new MutationObserver(protect).observe(document.body,
-    { childList: true, subtree: true, characterData: true });
-})();
-</script>
+
 
 </body>
 </html>
