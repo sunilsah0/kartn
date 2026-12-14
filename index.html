@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KARTN – Städ & flytt i Stockholm</title>
+<meta name="claude:search" content="Website for KARTN, a cleaning and moving company in Stockholm County, in Swedish with an English switch. Visitors browse services, view an illustrated 3D slideshow and request a quote by email or phone. Yellow and grey design.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--y:#FFD700;--g:#2C2C2C;--bg:#F5F5F5;--card:#fff;--ink:#2C2C2C;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1f1f1f;--card:#2C2C2C;--ink:#F5F5F5;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1f1f1f;--card:#2C2C2C;--ink:#F5F5F5;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.2}
+h2{font-size:clamp(1.5rem,4vw,2.4rem);margin-bottom:1rem}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid #b89b00;outline-offset:3px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:#2C2C2C;color:#F5F5F5;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between;padding:.7rem 4vw}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#2C2C2C;z-index:10}
+.logo{font:800 1.4rem Unbounded,sans-serif;color:var(--y)}
+nav{display:flex;gap:.2rem;flex-wrap:wrap}
+nav a,#lang{padding:.35rem .7rem;border-radius:99px;font-weight:600;font-size:.95rem}
+nav a[aria-current]{background:var(--y);color:#2C2C2C}
+#lang{background:none;border:2px solid var(--y);color:var(--y);cursor:pointer;font-family:inherit}
+.hero{display:grid;background:#2C2C2C;color:#fff;perspective:1100px;--mx:0;--my:0}
+.stage{position:relative;aspect-ratio:4/3;overflow:hidden;transform:rotateY(calc(var(--mx)*4deg)) rotateX(calc(var(--my)*-3deg));transition:transform .0.2s}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1s}.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slide img[src*=kitchen],.slide.tall img{object-fit:contain}
+.slide.on img{animation:zoom 7s ease-out both}
+@keyframes zoom{from{transform:scale(1.07)}to{transform:scale(1)}}
+.copy{padding:1.5rem 5vw 2.5rem;align-self:center}
+.copy h1{font-size:clamp(2.6rem,6vw,5rem);color:var(--y)}
+.copy p{font-size:1.15rem;margin-bottom:1rem}
+.btns{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--y);color:#2C2C2C;font-weight:700;padding:.75rem 1.2rem;border-radius:12px;box-shadow:0 5px 0 #a88e00}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #a88e00}
+.btn.alt{background:#F5F5F5;box-shadow:0 5px 0 #999}
+.bar{position:fixed;bottom:0;left:0;right:0;z-index:9;display:flex;gap:.7rem;justify-content:center;background:#2C2C2C;padding:.6rem .6rem calc(.9rem + env(safe-area-inset-bottom,0px))}
+.bar .btn{flex:1;max-width:220px;text-align:center}
+footer{padding-bottom:7rem!important}
+.team{width:100%;border-radius:20px;margin-bottom:1.5rem;display:block}
+@media(min-width:900px){.hero{grid-template-columns:1fr 1.5fr;align-items:center}}
+.dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:10px}
+.dots button{width:30px;height:8px;border:0;border-radius:9px;background:#fff8;cursor:pointer}
+.dots button.on{background:var(--y)}
+section{padding:4rem 5vw;max-width:1200px;margin:auto}
+.page{display:none}.page.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;perspective:900px}
+.card{display:block;background:var(--card);padding:1.5rem;border-radius:20px;border-bottom:5px solid var(--y);transition:.25s}
+a.card:hover{transform:rotateX(6deg) translateY(-6px);box-shadow:0 18px 30px #0003}
+.card svg{width:64px;height:64px;padding:12px;border-radius:16px;background:var(--y);stroke:#2C2C2C;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;margin-bottom:1rem}
+.card h3{font-size:1.05rem;margin-bottom:.4rem}
+.card b{display:block;margin-top:.7rem;font-size:.9rem}
+.lead{max-width:65ch;margin-bottom:1.8rem;font-size:1.15rem}
+.band{background:#2C2C2C;color:#F5F5F5;border-radius:24px;padding:2.5rem}
+.band h2{color:var(--y)}
+.rv{opacity:0;transform:translateY(24px);transition:.6s}.rv.in{opacity:1;transform:none}
+footer{background:#2C2C2C;color:#F5F5F5;text-align:center;padding:2rem 1rem;border-top:6px solid var(--y)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="#home">KARTN</a>
+<nav id="nav"></nav>
+<button id="lang"></button>
+</header>
+<main id="main"></main>
+<footer id="foot"></footer>
+<div class="bar" id="bar"></div>
+<script>
+/* ===== EDIT HERE: name, contact, images, services, texts ===== */
+const C={
+ name:"KARTN",
+ email:"info.kartn@gmail.com",
+ phone:"+46-70-778-6238",           // replace with your real number
+ slides:[ // [photo, Swedish caption, English caption, service number 0-7]
+  ["images/home.jpg","Skinande hem","Spotless homes",0],
+  ["images/window.jpg","Klara fönster","Clear windows",3],
+  ["images/moving.jpg","Smidiga flyttar","Smooth moves",6],
+  ["images/facade.jpg","Fräscha entréer och kontor","Fresh entrances and offices",1],
+  ["images/team.jpg","Städ och flytt med omtanke","Cleaning and moving with care",2],
+  ["images/kitchen.jpg","Noggrant in i detalj","Careful down to the detail",0]
+ ],
+ teamImage:"images/team.jpg",
+ services:[ // [icon, Swedish name, Swedish text, English name, English text]
+  ["home","Hemstädning","Regelbunden städning så att hemmet alltid känns fräscht.","Home cleaning","Regular cleaning so your home always feels fresh."],
+  ["office","Kontorsstädning","Rena arbetsytor, kök och toaletter, efter era tider.","Office cleaning","Clean desks, kitchens and toilets, around your hours."],
+  ["deep","Storstädning","Grundlig rengöring av ytor som sällan hinns med.","Deep cleaning","A thorough clean of the places that usually get skipped."],
+  ["window","Fönsterputs","Strimfria fönster, karmar och glaspartier.","Window cleaning","Streak-free windows, frames and glass walls."],
+  ["build","Byggstädning","Damm och byggrester bort efter renovering.","Construction cleaning","Dust and debris removed after building work."],
+  ["omove","Kontorsflytt","Planerad flytt med så lite avbrott som möjligt.","Office moving","A planned move with as little downtime as possible."],
+  ["hmove","Hemflytt","Vi bär, kör och ställer på plats.","Home moving","We carry, drive and set things in place."],
+  ["handy","Hantverkare","Montering, upphängning och småfix.","Handyman","Assembly, hanging things up and small repairs."]
+ ],
+ sv:{nav:["Hem","Om oss","Tjänster","Offert","Kontakt"],tag:"Från skinande hem till smidiga flyttar",area:"Städ och flytt i hela Stockholms län",quote:"Begär offert",call:"Ring oss",mail:"Mejla oss",sh:"Våra tjänster",sl:"Tryck på en tjänst för att mejla en offertförfrågan.",ask:"Be om pris",ah:"Ett företag Stockholm litar på",al:"KARTN hjälper hushåll och företag i Stockholms län med städning och flytt. Du får tydlig kontakt, överenskommen tid och noggrant utfört arbete.",vals:[["Tydliga besked","Vi går igenom vad som ingår innan arbetet börjar."],["Noggrant arbete","Vi lämnar lokalen så som vi kommit överens om."],["Nära dig","Vi arbetar i hela Stockholms län."]],qh:"Begär en offert",ql:"Berätta adress, yta i kvadratmeter, vilken tjänst och önskat datum. Mejla eller ring, inget formulär behövs.",ch:"Kontakta oss",subj:"Offertförfrågan",body:"Hej KARTN!\n\nTjänst: \nAdress: \nYta (kvm): \nÖnskat datum: \n\nHälsningar"},
+ en:{nav:["Home","About","Services","Quote","Contact"],tag:"From spotless homes to smooth moves",area:"Cleaning and moving across Stockholm County",quote:"Request a quote",call:"Call us",mail:"Email us",sh:"Our services",sl:"Choose a service to email us a quote request.",ask:"Ask for a price",ah:"Trusted in Stockholm",al:"KARTN helps households and businesses in Stockholm County with cleaning and moving. You get clear contact, an agreed time and careful work.",vals:[["Clear answers","We agree on what is included before work starts."],["Careful work","We leave the space the way we agreed."],["Close to you","We work throughout Stockholm County."]],qh:"Request a quote",ql:"Tell us the address, size in square metres, the service and your preferred date. Email or call, no form needed.",ch:"Contact us",subj:"Quote request",body:"Hello KARTN!\n\nService: \nAddress: \nSize (sqm): \nPreferred date: \n\nKind regards"}
+};
+/* ===== icons ===== */
+const I={home:"M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5",office:"M5 21V3h10v18M15 9h5v12M3 21h19M8 7h1M11 7h1M8 11h1M11 11h1M8 15h1M11 15h1",deep:"M9 8h6l2 13H7zM10 8V4h5M15 4h3M19 2v.1M21 5v.1",window:"M4 3h16v18H4zM12 3v18M4 12h16M6 9l3-3M14 18l3-3",build:"M3 18h18M5 18v-3a7 7 0 0114 0v3M10 8V5h4v3",omove:"M2 6h11v11H2zM13 10h5l3 3v4h-8M6 17v.1M17 17v.1M5 9h5v4H5z",hmove:"M4 9l8-5 8 5v11H4zM8 14h8M13 11l3 3-3 3",handy:"M15 4a5 5 0 00-5 6l-7 7 4 4 7-7a5 5 0 006-6l-3 3-4-4z"};
+const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[k]||I.home}"/></svg>`;
+/* ===== render ===== */
+const pages=["home","about","services","quote","contact"];
+let lang="sv",n=0;
+try{lang=localStorage.getItem("kartn-lang")==="en"?"en":"sv"}catch(e){}
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const tel=()=>"tel:"+C.phone.replace(/[^+\dX]/g,"");
+const mail=(t,s)=>`mailto:${C.email}?subject=${encodeURIComponent(t.subj+(s?" – "+s:""))}&body=${encodeURIComponent(t.body.replace(/(Tjänst|Service): /,"$1: "+(s||"")))}`;
+function render(){
+ const t=C[lang],k=lang==="sv"?1:3;
+ const cta=`<div class="btns"><a class="btn" href="${mail(t)}">${t.mail}</a><a class="btn alt" href="${tel()}">${t.call}</a></div>`;
+ const services=`<h2>${t.sh}</h2><p class="lead">${t.sl}</p><div class="grid">${C.services.map(s=>`<a class="card rv" href="${mail(t,s[k])}">${icon(s[0])}<h3>${s[k]}</h3><p>${s[k+1]}</p><b>${t.ask}</b></a>`).join("")}</div>`;
+ const about=`<h2>${t.ah}</h2><p class="lead">${t.al}</p><img class="team" src="${C.teamImage}" alt="${C.name}"><div class="grid">${t.vals.map(v=>`<div class="card rv"><h3>${v[0]}</h3><p>${v[1]}</p></div>`).join("")}</div>`;
+ const quote=`<div class="band rv"><h2>${t.qh}</h2><p class="lead">${t.ql}</p>${cta}</div>`;
+ const contact=`<h2>${t.ch}</h2><p class="lead">${t.area}</p><div class="grid"><a class="card rv" href="mailto:${C.email}"><h3>${t.mail}</h3><p>${C.email}</p></a><a class="card rv" href="${tel()}"><h3>${t.call}</h3><p>${C.phone}</p></a></div>`;
+ const hero=`<div class="hero"><div class="copy"><h1>${C.name}</h1><p><strong>${t.tag}</strong><br><span id="cap" aria-live="polite"></span></p><div class="btns"><a class="btn" id="s-ask">${t.ask}</a><a class="btn alt" id="s-mail">${t.mail}</a><a class="btn alt" href="${tel()}">${t.call}</a></div></div><div class="stage">${C.slides.map(s=>`<div class="slide"><img src="${s[0]}" alt="${s[k===1?1:2]}"></div>`).join("")}<div class="dots">${C.slides.map((s,i)=>`<button aria-label="${s[k===1?1:2]}" data-i="${i}"></button>`).join("")}</div></div></div>`;
+ const wrap=(id,h)=>`<div class="page" id="p-${id}">${h}</div>`, S=h=>`<section>${h}</section>`;
+ $("#main").innerHTML=wrap("home",hero+S(services)+S(about)+S(quote))+wrap("about",S(about)+S(quote))+wrap("services",S(services)+S(quote))+wrap("quote",S(quote))+wrap("contact",S(contact));
+ $("#nav").innerHTML=pages.map((p,i)=>`<a href="#${p}">${t.nav[i]}</a>`).join("");
+ $("#lang").textContent=lang==="sv"?"English":"Svenska";
+ $("#foot").innerHTML=`<a class="logo" href="#home">${C.name}</a><p>${t.tag}</p><p><a href="mailto:${C.email}">${C.email}</a><br><a href="${tel()}">${C.phone}</a></p>`;
+ $(".logo").textContent=C.name;
+ document.documentElement.lang=lang;
+ $$(".dots button").forEach(b=>b.onclick=()=>show(+b.dataset.i));
+ const h=$(".hero");
+ h.onpointermove=e=>{const r=h.getBoundingClientRect();h.style.setProperty("--mx",(e.clientX-r.left)/r.width-.5);h.style.setProperty("--my",(e.clientY-r.top)/r.height-.5)};
+ show(n);route();
+}
+function show(i){n=i%C.slides.length;$$(".slide").forEach((s,j)=>s.classList.toggle("on",j===n));$$(".dots button").forEach((b,j)=>b.classList.toggle("on",j===n));const s=C.slides[n],t=C[lang],k=lang==="sv"?1:2;$("#cap").textContent=s[k];$("#s-ask").href=mail(t,C.services[s[3]][lang==="sv"?1:3]);$("#s-mail").href=mail(t);
+ $("#bar").innerHTML=`<a class="btn" href="${mail(t)}">${t.mail}</a><a class="btn alt" href="${tel()}">${t.call}</a>`}
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")));
+function route(){
+ const p=pages.includes(location.hash.slice(1))?location.hash.slice(1):"home";
+ $$(".page").forEach(e=>e.classList.toggle("on",e.id==="p-"+p));
+ $$("#nav a").forEach(a=>a.hash==="#"+p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ $$(".rv").forEach(e=>io.observe(e));
+}
+addEventListener("hashchange",()=>{route();scrollTo({top:0,behavior:"smooth"})});
+$("#lang").onclick=()=>{lang=lang==="sv"?"en":"sv";try{localStorage.setItem("kartn-lang",lang)}catch(e){}render()};
+render();
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>!$(".hero:hover,.hero:focus-within")&&show(n+1),5500);
+</script>
+</body>
+</html>
